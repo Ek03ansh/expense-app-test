@@ -1,0 +1,186 @@
+.dialog-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.dialog-content {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  max-width: 400px;
+  width: 100%;
+  max-height: 90vh;
+  overflow: auto;
+  animation: dialogSlideIn 0.2s ease-out;
+}
+
+@keyframes dialogSlideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.dialog-header {
+  padding: 20px 20px 14px 20px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.dialog-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #2d3748;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dialog-icon {
+  font-size: 16px;
+  font-weight: 700;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: system-ui, sans-serif;
+}
+
+.dialog-icon-success {
+  background-color: #f0fff4;
+  color: #38a169;
+}
+
+.dialog-icon-error {
+  background-color: #fed7d7;
+  color: #e53e3e;
+}
+
+.dialog-icon-warning {
+  background-color: #fef5e7;
+  color: #d69e2e;
+}
+
+.dialog-icon-info {
+  background-color: #ebf8ff;
+  color: #3182ce;
+}
+
+.dialog-body {
+  padding: 14px 20px 20px 20px;
+}
+
+.dialog-message {
+  margin: 0;
+  color: #4a5568;
+  line-height: 1.6;
+  font-size: 13px;
+}
+
+.dialog-actions {
+  padding: 14px 20px 20px 20px;
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  border-top: 1px solid #f1f5f9;
+}
+
+.dialog-button {
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 70px;
+}
+
+.dialog-button:hover {
+  transform: translateY(-1px);
+}
+
+.dialog-button-cancel {
+  background-color: #f7fafc;
+  color: #4a5568;
+  border: 1px solid #e2e8f0;
+}
+
+.dialog-button-cancel:hover {
+  background-color: #edf2f7;
+  border-color: #cbd5e0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.dialog-button-danger {
+  background-color: #e53e3e;
+  color: white;
+}
+
+.dialog-button-danger:hover {
+  background-color: #c53030;
+  box-shadow: 0 4px 12px rgba(229, 62, 62, 0.4);
+}
+
+.dialog-button-primary {
+  background: linear-gradient(135deg, #3182ce 0%, #2c5aa0 100%);
+  color: white;
+}
+
+.dialog-button-primary:hover {
+  background: linear-gradient(135deg, #2c5aa0 0%, #2a5298 100%);
+  box-shadow: 0 4px 12px rgba(49, 130, 206, 0.4);
+}
+
+.dialog-button-success {
+  background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+  color: white;
+}
+
+.dialog-button-success:hover {
+  background: linear-gradient(135deg, #38a169 0%, #2f855a 100%);
+  box-shadow: 0 4px 12px rgba(72, 187, 120, 0.4);
+}
+
+@media (max-width: 480px) {
+  .dialog-backdrop {
+    padding: 16px;
+  }
+  
+  .dialog-content {
+    max-width: none;
+  }
+  
+  .dialog-header {
+    padding: 20px 20px 12px 20px;
+  }
+  
+  .dialog-body {
+    padding: 12px 20px 20px 20px;
+  }
+  
+  .dialog-actions {
+    padding: 12px 20px 20px 20px;
+    flex-direction: column-reverse;
+  }
+  
+  .dialog-button {
+    width: 100%;
+    min-width: none;
+  }
+}
