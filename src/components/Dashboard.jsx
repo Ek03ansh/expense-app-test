@@ -69,7 +69,7 @@ const Dashboard = () => {
   return (
     <div className="dashboard-container">
       <header className="dashboard-header">
-        <h1>Expense Reports Dashboard</h1>
+        <h1>My Expenses</h1>
         <div className="user-info">
           <span className="user-name">{user.name}</span>
           <Link to="/insights" className="insights-button">
@@ -84,7 +84,7 @@ const Dashboard = () => {
       <div className="dashboard-content">
         <div className="actions">
           <Link to="/new-expense" className="new-expense-button">
-            New Expense Report
+            Create Report
           </Link>
         </div>
 
