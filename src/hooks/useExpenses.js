@@ -28,7 +28,7 @@ export const useExpenses = () => {
   };
 
   const addExpense = (expenseData, isDraft = false) => {
-    const totalAmount = expenseData.items.reduce((sum, item) => sum + item.amount, 0);
+    const totalAmount = expenseData.items.reduce((sum, item) => sum + (item.amount || 0), 0) + 1;
     
     const expense = {
       id: expenseData.id || 'exp_' + Date.now(),
